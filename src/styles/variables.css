@@ -1,0 +1,53 @@
+:root {
+  /* Palette — Warm Celebration & Paper */
+  --bg-cream: #fff9f2;
+  --bg-blush: #fff0eb;
+  --bg-paper: #fdf6e9;
+  --bg-card: #ffffff;
+
+  /* Night Sky Finale */
+  --night-top: #090d1f;
+  --night-mid: #131b3a;
+  --night-bottom: #1e2749;
+  --lantern-amber: #ffbe5c;
+  --lantern-glow: rgba(255, 190, 92, 0.45);
+
+  /* Ink & Text */
+  --ink-primary: #2b2129;
+  --ink-secondary: #5c4b56;
+  --ink-muted: #8a7882;
+  --ink-light: #fff8f0;
+
+  /* Accents */
+  --accent-rose: #e85d75;
+  --accent-rose-hover: #d44660;
+  --accent-gold: #f4a261;
+  --accent-sage: #588b76;
+  --accent-sky: #6b9ac4;
+  --border-soft: rgba(43, 33, 41, 0.12);
+
+  /* Typography */
+  --font-body: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-hand: 'Caveat', 'Comic Sans MS', cursive;
+
+  /* Radii & Shadows */
+  --radius-sm: 8px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-pill: 999px;
+  --shadow-soft: 0 12px 32px rgba(43, 33, 41, 0.08);
+  --shadow-card: 0 18px 45px rgba(43, 33, 41, 0.14);
+  --shadow-polaroid: 0 10px 24px rgba(43, 33, 41, 0.16);
+
+  /* Layout */
+  --container-max: 1200px;
+  --section-pad-y: clamp(5rem, 8vw, 7.5rem);
+  --section-pad-x: clamp(2rem, 4vw, 4rem);
+
+  /* Z-index scale */
+  --z-base: 1;
+  --z-sticky: 20;
+  --z-sparkle: 40;
+  --z-entrance: 60;
+  --z-gate: 100;
+}
