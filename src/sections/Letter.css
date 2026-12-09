@@ -2,8 +2,9 @@
   background: linear-gradient(
     180deg,
     var(--sky-dusk) 0%,
-    var(--sky-twilight) 46%,
-    var(--sky-pre-night) 80%,
+    var(--sky-twilight) 44%,
+    var(--sky-pre-night) 72%,
+    var(--night-top) 88%,
     var(--night-top) 100%
   );
   color: var(--ink-light);

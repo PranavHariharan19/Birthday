@@ -2,8 +2,14 @@
   position: relative;
   min-height: 100vh;
   background:
-    radial-gradient(ellipse at 50% 100%, rgba(255, 190, 92, 0.12) 0%, transparent 55%),
-    linear-gradient(180deg, var(--night-top) 0%, var(--night-mid) 52%, var(--night-bottom) 100%);
+    radial-gradient(ellipse 85% 42% at 50% 100%, rgba(255, 190, 92, 0.14) 0%, transparent 100%),
+    linear-gradient(
+      180deg,
+      var(--night-top) 0%,
+      var(--night-top) 30%,
+      var(--night-mid) 72%,
+      var(--night-bottom) 100%
+    );
   color: var(--ink-light);
   overflow: hidden;
   justify-content: space-between;
@@ -16,6 +22,8 @@
   inset: 0;
   pointer-events: none;
   z-index: 0;
+  -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 18%);
+  mask-image: linear-gradient(180deg, transparent 0%, #000 18%);
 }
 
 .sky-star {
