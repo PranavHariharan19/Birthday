@@ -27,6 +27,7 @@ let memoryQueue = loadQueueFromStorage();
 let flushTimerId = null;
 let isFlushing = false;
 let initializedListeners = false;
+const inFlightIds = new Set();
 
 function loadQueueFromStorage() {
   if (typeof window === 'undefined') return [];
@@ -99,6 +100,11 @@ async function sendItemToSupabase(item) {
     return { ok: false, error: new Error('Supabase client is not configured') };
   }
 
+  if (inFlightIds.has(item.id)) {
+    return { ok: false, inFlight: true };
+  }
+
+  inFlightIds.add(item.id);
   try {
     if (item.type === 'entrance') {
       // Do NOT chain .select(): anon role only has INSERT permission.
@@ -120,6 +126,8 @@ async function sendItemToSupabase(item) {
     return { ok: true };
   } catch (error) {
     return { ok: false, error };
+  } finally {
+    inFlightIds.delete(item.id);
   }
 }
 
@@ -136,6 +144,12 @@ export async function flushRetryQueue() {
     let earliestPendingDelay = null;
 
     for (const item of snapshot) {
+      if (inFlightIds.has(item.id)) {
+        earliestPendingDelay =
+          earliestPendingDelay === null ? BASE_BACKOFF_MS : Math.min(earliestPendingDelay, BASE_BACKOFF_MS);
+        continue;
+      }
+
       if (item.nextRetryAt > Date.now()) {
         const waitMs = item.nextRetryAt - Date.now();
         earliestPendingDelay =
@@ -146,7 +160,7 @@ export async function flushRetryQueue() {
       const result = await sendItemToSupabase(item);
       if (result.ok) {
         removeQueueItem(item.id);
-      } else {
+      } else if (!result.inFlight) {
         const nextAttempts = item.attempts + 1;
         const backoff = Math.min(MAX_BACKOFF_MS, BASE_BACKOFF_MS * 2 ** (nextAttempts - 1));
         memoryQueue = memoryQueue.map((entry) =>
@@ -197,6 +211,11 @@ export async function saveEntrance(noCount) {
   }
 
   const queued = enqueueItem('entrance', { no_count: safeCount });
+  if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+    scheduleNextFlush(BASE_BACKOFF_MS);
+    return { ok: false, queued: true };
+  }
+
   const result = await sendItemToSupabase(queued);
 
   if (result.ok) {
@@ -225,6 +244,11 @@ export async function saveWish(text) {
   }
 
   const queued = enqueueItem('wish', { wish_text: trimmed });
+  if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+    scheduleNextFlush(BASE_BACKOFF_MS);
+    return { ok: false, queued: true };
+  }
+
   const result = await sendItemToSupabase(queued);
 
   if (result.ok) {
