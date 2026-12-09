@@ -5,7 +5,14 @@
   --bg-paper: #fdf6e9;
   --bg-card: #ffffff;
 
-  /* Night Sky Finale */
+  /* Night Sky Finale & Day-to-Night Progression */
+  --sky-day: var(--bg-cream);
+  --sky-morning: #ffe6cf;
+  --sky-sunset: #f5c3b5;
+  --sky-rose-dusk: #d294a6;
+  --sky-dusk: #745b85;
+  --sky-twilight: #3a3865;
+  --sky-pre-night: #161d3d;
   --night-top: #090d1f;
   --night-mid: #131b3a;
   --night-bottom: #1e2749;

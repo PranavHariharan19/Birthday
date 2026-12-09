@@ -1,5 +1,10 @@
 .timeline-section {
-  background: linear-gradient(180deg, var(--bg-cream) 0%, #fff4ec 50%, var(--bg-cream) 100%);
+  background: linear-gradient(
+    180deg,
+    var(--sky-day) 0%,
+    var(--sky-morning) 52%,
+    var(--sky-sunset) 100%
+  );
   min-height: auto;
 }
 
@@ -17,7 +22,7 @@
   bottom: 0;
   width: 3px;
   transform: translateX(-50%);
-  background: rgba(232, 93, 117, 0.16);
+  background: rgba(182, 52, 80, 0.22);
   border-radius: 999px;
 }
 

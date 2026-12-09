@@ -1,6 +1,19 @@
 .scrapbook-section {
-  background: radial-gradient(circle at 50% 45%, #fff6ec 0%, var(--bg-paper) 65%, var(--bg-cream) 100%);
+  background: linear-gradient(
+    180deg,
+    var(--sky-sunset) 0%,
+    var(--sky-rose-dusk) 54%,
+    var(--sky-dusk) 100%
+  );
   overflow-x: clip;
+}
+
+.scrapbook-section .section-eyebrow {
+  color: #a82e49;
+}
+
+.scrapbook-section .section-subtitle {
+  color: #463541;
 }
 
 .scrapbook-stage {
@@ -223,6 +236,17 @@
   text-align: center;
   font-size: 0.95rem;
   font-weight: 600;
-  color: var(--ink-secondary);
+  color: var(--ink-light);
   font-variant-numeric: tabular-nums;
+}
+
+.scrapbook-controls .btn-secondary {
+  background: rgba(255, 255, 255, 0.94);
+  border-color: rgba(255, 255, 255, 0.4);
+  box-shadow: 0 8px 20px rgba(24, 15, 34, 0.2);
+}
+
+.scrapbook-controls .btn-secondary:hover:not(:disabled) {
+  background: #ffffff;
+  border-color: var(--accent-rose);
 }

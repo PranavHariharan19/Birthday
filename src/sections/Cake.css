@@ -1,6 +1,8 @@
 .cake-section {
   position: relative;
-  background: radial-gradient(circle at 50% 35%, #fff3eb 0%, var(--bg-cream) 72%);
+  background:
+    linear-gradient(180deg, transparent 78%, var(--sky-day) 100%),
+    radial-gradient(circle at 50% 35%, #fff3eb 0%, var(--sky-day) 72%);
   overflow: hidden;
   transition: background-color 450ms ease;
 }

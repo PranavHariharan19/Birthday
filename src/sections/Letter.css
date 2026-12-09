@@ -1,5 +1,20 @@
 .letter-section {
-  background: radial-gradient(circle at 50% 45%, #fff5ee 0%, var(--bg-cream) 74%);
+  background: linear-gradient(
+    180deg,
+    var(--sky-dusk) 0%,
+    var(--sky-twilight) 46%,
+    var(--sky-pre-night) 80%,
+    var(--night-top) 100%
+  );
+  color: var(--ink-light);
+}
+
+.letter-section .section-eyebrow {
+  color: #ffe09e;
+}
+
+.letter-section .section-title {
+  color: var(--ink-light);
 }
 
 .letter-stage {
@@ -121,8 +136,8 @@
 
 .envelope-caption {
   font-family: var(--font-hand);
-  font-size: 1.5rem;
-  color: var(--ink-secondary);
+  font-size: 1.55rem;
+  color: rgba(255, 248, 240, 0.92);
 }
 
 /* Unfolded Letter Paper */
@@ -139,7 +154,8 @@
     linear-gradient(180deg, #fffdf9 0%, #fdf7ec 100%);
   border: 1px solid rgba(43, 33, 41, 0.11);
   border-radius: var(--radius-md);
-  box-shadow: var(--shadow-card);
+  color: var(--ink-primary);
+  box-shadow: 0 24px 60px rgba(6, 8, 24, 0.45);
   position: relative;
 }
 
