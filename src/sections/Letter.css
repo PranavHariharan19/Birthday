@@ -1,0 +1,243 @@
+.letter-section {
+  background: radial-gradient(circle at 50% 45%, #fff5ee 0%, var(--bg-cream) 74%);
+}
+
+.letter-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 440px;
+}
+
+/* Sealed Envelope */
+.envelope-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.envelope-btn {
+  position: relative;
+  width: 390px;
+  height: 255px;
+  padding: 0;
+  border-radius: 14px;
+  background: linear-gradient(160deg, #f9eadb 0%, #f1d9c3 100%);
+  border: 1px solid rgba(120, 82, 54, 0.18);
+  box-shadow: 0 22px 48px rgba(43, 33, 41, 0.14);
+  perspective: 900px;
+  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 240ms ease;
+}
+
+.envelope-btn:hover {
+  transform: translateY(-6px) rotate(-0.8deg);
+  box-shadow: 0 28px 56px rgba(43, 33, 41, 0.2);
+}
+
+.envelope-pocket {
+  position: absolute;
+  inset: 0;
+  border-radius: 14px;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.envelope-pocket::before,
+.envelope-pocket::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+/* Left & right side folds */
+.envelope-pocket::before {
+  background: linear-gradient(135deg, #f3dec9 0%, #ebd0b5 100%);
+  clip-path: polygon(0 0, 52% 52%, 0 100%);
+}
+
+.envelope-pocket::after {
+  background: linear-gradient(225deg, #f3dec9 0%, #ebd0b5 100%);
+  clip-path: polygon(100% 0, 48% 52%, 100% 100%);
+}
+
+.envelope-bottom-fold {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(0deg, #f6e4d2 0%, #edd5bd 100%);
+  clip-path: polygon(0 100%, 50% 44%, 100% 100%);
+  border-radius: 0 0 14px 14px;
+  pointer-events: none;
+}
+
+.envelope-flap {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 58%;
+  background: linear-gradient(180deg, #fbeee0 0%, #f0d7bf 100%);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  transform-origin: top center;
+  transition: transform 520ms cubic-bezier(0.22, 1, 0.36, 1);
+  z-index: 3;
+  filter: drop-shadow(0 4px 6px rgba(43, 33, 41, 0.08));
+}
+
+.envelope-btn.is-opening .envelope-flap {
+  transform: rotateX(175deg);
+}
+
+.wax-seal {
+  position: absolute;
+  left: 50%;
+  top: 52%;
+  transform: translate(-50%, -50%);
+  z-index: 4;
+  width: 62px;
+  height: 62px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 32% 30%, #f06e83 0%, #c93b53 72%, #9e273c 100%);
+  box-shadow:
+    0 6px 16px rgba(158, 39, 60, 0.38),
+    inset 0 2px 4px rgba(255, 255, 255, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff3f5;
+  font-size: 1.5rem;
+  transition: transform 220ms ease, opacity 240ms ease;
+}
+
+.envelope-btn:hover .wax-seal {
+  transform: translate(-50%, -50%) scale(1.08);
+}
+
+.envelope-btn.is-opening .wax-seal {
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0.75);
+}
+
+.envelope-caption {
+  font-family: var(--font-hand);
+  font-size: 1.5rem;
+  color: var(--ink-secondary);
+}
+
+/* Unfolded Letter Paper */
+.letter-paper-card {
+  width: 100%;
+  max-width: 720px;
+  padding: 3rem 3.25rem 2.5rem;
+  background:
+    repeating-linear-gradient(
+      transparent 0px,
+      transparent 31px,
+      rgba(107, 154, 196, 0.09) 32px
+    ),
+    linear-gradient(180deg, #fffdf9 0%, #fdf7ec 100%);
+  border: 1px solid rgba(43, 33, 41, 0.11);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card);
+  position: relative;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .letter-paper-card {
+    animation: letter-unfold 520ms cubic-bezier(0.22, 1, 0.36, 1);
+    transform-origin: top center;
+  }
+}
+
+.letter-text-stack {
+  display: grid;
+  grid-template-areas: 'sheet';
+}
+
+.letter-sheet-layer {
+  grid-area: sheet;
+  white-space: pre-wrap;
+  font-size: 1.12rem;
+  line-height: 2rem;
+  color: var(--ink-primary);
+}
+
+.letter-sheet-ghost {
+  visibility: hidden;
+  pointer-events: none;
+  user-select: none;
+}
+
+.letter-salutation {
+  font-family: var(--font-hand);
+  font-size: 2rem;
+  line-height: 2.3rem;
+  color: var(--accent-rose);
+  margin-bottom: 1rem;
+}
+
+.letter-body {
+  font-size: 1.1rem;
+  line-height: 2rem;
+}
+
+.letter-signoff {
+  margin-top: 1.75rem;
+  font-family: var(--font-hand);
+  font-size: 1.8rem;
+  line-height: 2.1rem;
+  color: var(--ink-primary);
+}
+
+.letter-caret {
+  display: inline-block;
+  width: 2px;
+  height: 1.15em;
+  vertical-align: text-bottom;
+  margin-left: 2px;
+  background-color: var(--accent-rose);
+  animation: caret-blink 850ms steps(2, start) infinite;
+}
+
+.letter-controls {
+  margin-top: 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.85rem;
+  min-height: 44px;
+}
+
+@keyframes letter-unfold {
+  0% {
+    opacity: 0;
+    transform: translateY(28px) scaleY(0.84);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scaleY(1);
+  }
+}
+
+@keyframes caret-blink {
+  0%,
+  49% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .envelope-btn:hover {
+    transform: none;
+  }
+
+  .envelope-flap,
+  .wax-seal {
+    transition: none;
+  }
+}
