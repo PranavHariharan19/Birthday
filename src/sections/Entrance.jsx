@@ -22,7 +22,7 @@ function readSessionNoCount() {
   }
 }
 
-export function Entrance({ onEnter }) {
+export function Entrance({ onAccepted, onEnter }) {
   const reducedMotion = useReducedMotion();
   const canvasRef = useRef(null);
   const confettiInstanceRef = useRef(null);
@@ -185,6 +185,7 @@ export function Entrance({ onEnter }) {
   const handleYesClick = () => {
     if (accepted) return;
     setAccepted(true);
+    onAccepted?.();
     startMusic();
     triggerCelebrationBurst();
     // Never block entry if Supabase fails; saveEntrance queues retries silently.

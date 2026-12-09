@@ -1,15 +1,30 @@
-import { useEffect, useState } from 'react';
+import { Suspense, lazy, useEffect, useState } from 'react';
 import { content } from './content';
 import { initApiRetryListeners } from './lib/api';
 import { startMusic } from './lib/audio';
 import { DesktopOnlyGate } from './components/DesktopOnlyGate';
 import { CursorSparkle } from './components/CursorSparkle';
 import { Entrance } from './sections/Entrance';
-import { Cake } from './sections/Cake';
-import { Timeline } from './sections/Timeline';
-import { Scrapbook } from './sections/Scrapbook';
-import { Letter } from './sections/Letter';
-import { Lanterns } from './sections/Lanterns';
+
+const loadCake = () => import('./sections/Cake').then((m) => ({ default: m.Cake }));
+const loadTimeline = () => import('./sections/Timeline').then((m) => ({ default: m.Timeline }));
+const loadScrapbook = () => import('./sections/Scrapbook').then((m) => ({ default: m.Scrapbook }));
+const loadLetter = () => import('./sections/Letter').then((m) => ({ default: m.Letter }));
+const loadLanterns = () => import('./sections/Lanterns').then((m) => ({ default: m.Lanterns }));
+
+const Cake = lazy(loadCake);
+const Timeline = lazy(loadTimeline);
+const Scrapbook = lazy(loadScrapbook);
+const Letter = lazy(loadLetter);
+const Lanterns = lazy(loadLanterns);
+
+function preloadStorySections() {
+  void loadCake();
+  void loadTimeline();
+  void loadScrapbook();
+  void loadLetter();
+  void loadLanterns();
+}
 
 /**
  * Ordered list of story sections after the Entrance gate.
@@ -43,12 +58,14 @@ export default function App() {
     <DesktopOnlyGate>
       <CursorSparkle />
       {!hasEntered ? (
-        <Entrance onEnter={handleEnterSite} />
+        <Entrance onAccepted={preloadStorySections} onEnter={handleEnterSite} />
       ) : (
         <main className="story-main">
-          {STORY_SECTIONS.map(({ id, Component }) => (
-            <Component key={id} />
-          ))}
+          <Suspense fallback={null}>
+            {STORY_SECTIONS.map(({ id, Component }) => (
+              <Component key={id} />
+            ))}
+          </Suspense>
         </main>
       )}
     </DesktopOnlyGate>

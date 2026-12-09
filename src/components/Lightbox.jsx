@@ -117,6 +117,7 @@ export function Lightbox({ photos, activeIndex, onClose, onSelectIndex }) {
               className="lightbox-img"
               src={currentPhoto.src}
               alt={currentPhoto.alt}
+              decoding="async"
             />
 
             {photos.length > 1 && (

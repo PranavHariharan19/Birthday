@@ -290,7 +290,7 @@ export function Cake() {
                   onClick={() => setLightboxIndex(index)}
                   aria-label={content.cake.openPhotoLabel(photo.caption)}
                 >
-                  <img src={photo.src} alt={photo.alt} loading="lazy" />
+                  <img src={photo.src} alt={photo.alt} loading="lazy" decoding="async" />
                   <span className="cake-photo-caption">{photo.caption}</span>
                 </button>
               ))}

@@ -200,7 +200,7 @@ export function Scrapbook() {
                     <div className="scrapbook-photo-wrap">
                       <span className="scrapbook-tape scrapbook-tape--left" />
                       <span className="scrapbook-tape scrapbook-tape--right" />
-                      <img src={page.photo} alt={page.alt} loading="lazy" />
+                      <img src={page.photo} alt={page.alt} loading="lazy" decoding="async" />
                     </div>
 
                     {page.note && <p className="scrapbook-note">{page.note}</p>}

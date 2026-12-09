@@ -11,7 +11,7 @@ export function Polaroid({ item, flipHint, backHint }) {
   const frontContent = (
     <div className="polaroid-face polaroid-front">
       <div className="polaroid-photo-frame">
-        <img src={item.photo} alt={item.alt} loading="lazy" />
+        <img src={item.photo} alt={item.alt} loading="lazy" decoding="async" />
       </div>
       <div className="polaroid-meta-row">
         <span className="polaroid-era">{item.era}</span>
