@@ -1,0 +1,267 @@
+.cake-section {
+  position: relative;
+  background: radial-gradient(circle at 50% 35%, #fff3eb 0%, var(--bg-cream) 72%);
+  overflow: hidden;
+  transition: background-color 450ms ease;
+}
+
+.cake-dim-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(18, 12, 28, 0.56);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 2;
+  transition: opacity 420ms ease;
+}
+
+.cake-dim-overlay.is-active {
+  opacity: 1;
+}
+
+.cake-confetti-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 5;
+}
+
+.cake-header {
+  position: relative;
+  z-index: 3;
+  margin-bottom: 1rem;
+}
+
+.cake-hint-wrap {
+  min-height: 3.4rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+}
+
+.cake-keep-going {
+  font-family: var(--font-hand);
+  font-size: 1.4rem;
+  color: var(--accent-rose);
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity 250ms ease, transform 250ms ease;
+}
+
+.cake-keep-going.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.cake-stage {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  max-width: 1120px;
+  height: 540px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cake-trigger {
+  position: relative;
+  margin-top: 90px;
+  padding: 0.75rem 1.25rem;
+  border-radius: var(--radius-lg);
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  z-index: 4;
+  transition: transform 200ms ease, filter 200ms ease;
+}
+
+.cake-trigger:not(:disabled):hover {
+  transform: translateY(-4px) scale(1.015);
+  filter: drop-shadow(0 16px 26px rgba(232, 93, 117, 0.16));
+}
+
+.cake-trigger:disabled {
+  cursor: default;
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .cake-trigger.is-wobbling {
+    animation: cake-wobble 360ms cubic-bezier(0.36, 0.07, 0.19, 0.97);
+  }
+
+  .cake-trigger:not(:disabled):hover .cake-flame {
+    animation-duration: 0.45s;
+  }
+}
+
+.cake-svg {
+  width: 310px;
+  height: auto;
+  display: block;
+  overflow: visible;
+}
+
+/* Candle flame animations */
+.cake-flame {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .cake-flame {
+    animation: candle-flicker 0.85s ease-in-out infinite alternate;
+  }
+
+  .cake-flame--delay-1 {
+    animation-delay: -0.2s;
+  }
+  .cake-flame--delay-2 {
+    animation-delay: -0.45s;
+  }
+  .cake-flame--delay-3 {
+    animation-delay: -0.65s;
+  }
+  .cake-flame--delay-4 {
+    animation-delay: -0.3s;
+  }
+}
+
+.cake-section.is-paused .cake-flame,
+.cake-section.is-paused .cake-smoke-puff {
+  animation-play-state: paused !important;
+}
+
+/* Smoke wisps on extinguished candles */
+.cake-smoke-puff {
+  opacity: 0;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .cake-smoke-puff.is-smoking {
+    animation: smoke-rise 1.3s ease-out forwards;
+  }
+
+  .cake-smoke-puff--2.is-smoking {
+    animation-delay: 140ms;
+  }
+}
+
+/* Erupted photos */
+.cake-photos-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 6;
+}
+
+.cake-photo-card {
+  position: absolute;
+  left: 50%;
+  top: 52%;
+  width: 158px;
+  padding: 9px 9px 26px;
+  margin-left: -79px;
+  margin-top: -92px;
+  background: #ffffff;
+  border-radius: 6px;
+  box-shadow: var(--shadow-polaroid);
+  border: 1px solid rgba(43, 33, 41, 0.08);
+  pointer-events: auto;
+  text-align: center;
+  opacity: 0;
+  transform-origin: center center;
+  will-change: transform, opacity;
+  transition: box-shadow 180ms ease;
+}
+
+.cake-photo-card:hover {
+  z-index: 12;
+  box-shadow: 0 20px 40px rgba(43, 33, 41, 0.24);
+}
+
+.cake-photo-card img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 3px;
+}
+
+.cake-photo-caption {
+  display: block;
+  margin-top: 6px;
+  font-family: var(--font-hand);
+  font-size: 1.15rem;
+  line-height: 1.15;
+  color: var(--ink-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cake-controls {
+  position: relative;
+  z-index: 7;
+  margin-top: 0.75rem;
+  min-height: 3.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@keyframes candle-flicker {
+  0% {
+    transform: scaleY(1) scaleX(1) rotate(-2deg);
+  }
+  50% {
+    transform: scaleY(1.1) scaleX(0.94) rotate(2deg);
+  }
+  100% {
+    transform: scaleY(0.95) scaleX(1.04) rotate(-1deg);
+  }
+}
+
+@keyframes cake-wobble {
+  0%,
+  100% {
+    transform: rotate(0deg) scale(1);
+  }
+  25% {
+    transform: rotate(-2.4deg) scale(1.02, 0.98);
+  }
+  50% {
+    transform: rotate(2.2deg) scale(0.99, 1.02);
+  }
+  75% {
+    transform: rotate(-1.2deg) scale(1.01, 0.99);
+  }
+}
+
+@keyframes smoke-rise {
+  0% {
+    opacity: 0.78;
+    transform: translateY(0) translateX(0) scale(0.5);
+  }
+  60% {
+    opacity: 0.45;
+    transform: translateY(-28px) translateX(5px) scale(1.15);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-54px) translateX(-4px) scale(1.55);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cake-trigger:not(:disabled):hover {
+    transform: none;
+  }
+}

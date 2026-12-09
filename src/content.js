@@ -67,6 +67,9 @@ export const content = {
     allOutTitle: 'Wish made!',
     allOutSubtitle: 'Tap any photo to take a closer look.',
     replayLabel: 'Light them again',
+    cakeAriaLabel: (remaining) =>
+      `Birthday cake with ${remaining} ${remaining === 1 ? 'candle' : 'candles'} lit. Tap to blow them out.`,
+    openPhotoLabel: (caption) => `Open photo: ${caption}`,
     lightboxCloseLabel: 'Close photo',
     lightboxPrevLabel: 'Previous photo',
     lightboxNextLabel: 'Next photo',
