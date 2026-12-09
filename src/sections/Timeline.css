@@ -1,0 +1,104 @@
+.timeline-section {
+  background: linear-gradient(180deg, var(--bg-cream) 0%, #fff4ec 50%, var(--bg-cream) 100%);
+  min-height: auto;
+}
+
+.timeline-track-wrapper {
+  position: relative;
+  max-width: 1020px;
+  margin: 0 auto;
+  padding: 1rem 0 2rem;
+}
+
+.timeline-rail {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  transform: translateX(-50%);
+  background: rgba(232, 93, 117, 0.16);
+  border-radius: 999px;
+}
+
+.timeline-progress-fill {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(180deg, var(--accent-rose) 0%, var(--accent-gold) 100%);
+  border-radius: 999px;
+  transform-origin: top center;
+  transform: scaleY(0);
+}
+
+.timeline-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3.5rem;
+}
+
+.timeline-item {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 48px 1fr;
+  align-items: center;
+}
+
+.timeline-dot {
+  grid-column: 2;
+  justify-self: center;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 4px solid var(--accent-rose);
+  box-shadow: 0 0 0 5px rgba(232, 93, 117, 0.14);
+  z-index: 2;
+}
+
+.timeline-card-slot {
+  display: flex;
+}
+
+.timeline-item--left .timeline-card-slot {
+  grid-column: 1;
+  justify-content: flex-end;
+  padding-right: 1.5rem;
+}
+
+.timeline-item--right .timeline-card-slot {
+  grid-column: 3;
+  justify-content: flex-start;
+  padding-left: 1.5rem;
+}
+
+/* Single column fallback if mobile gate is removed later */
+@media (max-width: 899px) {
+  .timeline-rail {
+    left: 20px;
+  }
+
+  .timeline-item {
+    grid-template-columns: 40px 1fr;
+  }
+
+  .timeline-dot {
+    grid-column: 1;
+  }
+
+  .timeline-item--left .timeline-card-slot,
+  .timeline-item--right .timeline-card-slot {
+    grid-column: 2;
+    justify-content: flex-start;
+    padding-left: 1rem;
+    padding-right: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .timeline-progress-fill {
+    transform: scaleY(1);
+  }
+}
