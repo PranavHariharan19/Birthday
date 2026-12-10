@@ -256,10 +256,8 @@ export function Cake() {
       ref={sectionRef}
       id="cake"
       className={`story-section cake-section${isPaused ? ' is-paused' : ''}`}
-      style={{ '--candle-glow': litRatio }}
       aria-labelledby="cake-title"
     >
-      <div className="cake-candlelight-aura" aria-hidden="true" />
       <div className={`cake-dim-overlay${isDimmed ? ' is-active' : ''}`} aria-hidden="true" />
       <canvas ref={confettiCanvasRef} className="cake-confetti-canvas" aria-hidden="true" />
 
