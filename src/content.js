@@ -53,6 +53,7 @@ export const content = {
       'Come on, be honest...',
       'Last chance!',
     ],
+    resultBadge: 'Verdict locked in',
     resultZero: 'Yep, got it right straight away.',
     resultOne: 'Damn, you took 1 try to get that right?',
     resultMany: (count) => `Damn, you took ${count} tries to get that right?`,
@@ -169,6 +170,7 @@ export const content = {
     subtitle: 'Click a page corner or use the Left / Right arrow keys to turn pages.',
     prevPageLabel: 'Previous page',
     nextPageLabel: 'Next page',
+    cornerHint: 'Click or drag corner to flip',
     pageIndicator: (current, total) => `Page ${current} of ${total}`,
     pages: [
       {
@@ -242,6 +244,8 @@ export const content = {
   letter: {
     eyebrow: 'A note from me',
     title: 'Read this slowly',
+    envelopeTo: 'For Sister',
+    envelopeStamp: 'SPECIAL DELIVERY',
     envelopePrompt: 'Tap the wax seal to open your letter',
     openLabel: 'Open envelope',
     skipLabel: 'Show full letter',

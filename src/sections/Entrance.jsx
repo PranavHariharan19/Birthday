@@ -22,16 +22,18 @@ function readSessionNoCount() {
   }
 }
 
-export function Entrance({ onAccepted, onEnter }) {
+export function Entrance({ onAccepted, onEnter, onExited }) {
   const reducedMotion = useReducedMotion();
   const canvasRef = useRef(null);
   const confettiInstanceRef = useRef(null);
   const shakeTimerRef = useRef(null);
+  const exitTimerRef = useRef(null);
   const burstTimersRef = useRef([]);
 
   const [noCount, setNoCount] = useState(readSessionNoCount);
   const [accepted, setAccepted] = useState(false);
   const [isShaking, setIsShaking] = useState(false);
+  const [isExiting, setIsExiting] = useState(false);
 
   // Mirror noCount to sessionStorage so a page refresh preserves the count.
   useEffect(() => {
@@ -122,6 +124,9 @@ export function Entrance({ onAccepted, onEnter }) {
       if (shakeTimerRef.current !== null) {
         window.clearTimeout(shakeTimerRef.current);
       }
+      if (exitTimerRef.current !== null) {
+        window.clearTimeout(exitTimerRef.current);
+      }
     };
   }, []);
 
@@ -192,6 +197,21 @@ export function Entrance({ onAccepted, onEnter }) {
     void saveEntrance(noCount);
   };
 
+  const handleContinueClick = () => {
+    if (isExiting) return;
+    onEnter?.();
+
+    if (reducedMotion) {
+      onExited?.();
+      return;
+    }
+
+    setIsExiting(true);
+    exitTimerRef.current = window.setTimeout(() => {
+      onExited?.();
+    }, 440);
+  };
+
   const noLabels = content.entrance.noLabels;
   const noLabel = noLabels[Math.min(noCount, noLabels.length - 1)];
 
@@ -219,54 +239,71 @@ export function Entrance({ onAccepted, onEnter }) {
   }
 
   return (
-    <section className="entrance-screen" aria-labelledby="entrance-title">
+    <section
+      className={`entrance-screen${isExiting ? ' is-exiting' : ''}`}
+      aria-labelledby="entrance-title"
+    >
       <canvas ref={canvasRef} className="entrance-canvas" aria-hidden="true" />
 
-      <div
-        className={`entrance-card is-entering${isShaking ? ' is-shaking' : ''}`}
-        role="region"
-        aria-live="polite"
-      >
-        <p className="entrance-eyebrow">{content.entrance.eyebrow}</p>
+      <div className="entrance-card-shell">
+        <div className="entrance-card-halo" aria-hidden="true" />
+        <div
+          className={`entrance-card is-entering${isShaking ? ' is-shaking' : ''}`}
+          aria-live="polite"
+        >
+          <span className="entrance-corner-sparkle entrance-corner-sparkle--tl" aria-hidden="true">
+            ✦
+          </span>
+          <span className="entrance-corner-sparkle entrance-corner-sparkle--br" aria-hidden="true">
+            ✦
+          </span>
+          <p className="entrance-eyebrow">{content.entrance.eyebrow}</p>
 
-        {!accepted ? (
-          <>
-            <h1 id="entrance-title" className="entrance-question">
-              {content.entrance.question}
-            </h1>
+          {!accepted ? (
+            <>
+              <h1 id="entrance-title" className="entrance-question">
+                {content.entrance.question}
+              </h1>
 
-            <div className="entrance-actions">
-              <button
-                type="button"
-                className={`entrance-yes-btn${isAtYesCap ? ' is-pulsing' : ''}`}
-                style={yesButtonStyle}
-                onClick={handleYesClick}
-              >
-                {content.entrance.yesLabel}
-              </button>
+              <div className="entrance-actions">
+                <button
+                  type="button"
+                  className={`entrance-yes-btn${isAtYesCap ? ' is-pulsing' : ''}`}
+                  style={yesButtonStyle}
+                  onClick={handleYesClick}
+                >
+                  {content.entrance.yesLabel}
+                </button>
 
-              <button
-                type="button"
-                className="entrance-no-btn"
-                style={noButtonStyle}
-                onClick={handleNoClick}
-              >
-                {noLabel}
-              </button>
+                <button
+                  type="button"
+                  className="entrance-no-btn"
+                  style={noButtonStyle}
+                  onClick={handleNoClick}
+                >
+                  {noLabel}
+                </button>
+              </div>
+            </>
+          ) : (
+            <div className="entrance-result">
+              <span className="entrance-result-badge">{content.entrance.resultBadge}</span>
+              <h1 id="entrance-title" className="entrance-result-text">
+                {resultMessage}
+              </h1>
+              <div className="entrance-continue-wrap">
+                <button
+                  type="button"
+                  className="btn-primary"
+                  onClick={handleContinueClick}
+                  autoFocus
+                >
+                  {content.entrance.continueLabel}
+                </button>
+              </div>
             </div>
-          </>
-        ) : (
-          <div className="entrance-result">
-            <h1 id="entrance-title" className="entrance-result-text">
-              {resultMessage}
-            </h1>
-            <div className="entrance-continue-wrap">
-              <button type="button" className="btn-primary" onClick={onEnter} autoFocus>
-                {content.entrance.continueLabel}
-              </button>
-            </div>
-          </div>
-        )}
+          )}
+        </div>
       </div>
     </section>
   );

@@ -185,6 +185,14 @@ export function Scrapbook() {
                       {page.subtitle && (
                         <p className="scrapbook-cover-subtitle">{page.subtitle}</p>
                       )}
+                      {page.type === 'cover' && (
+                        <>
+                          <span className="scrapbook-cover-corner-hint">
+                            {content.scrapbook.cornerHint}
+                          </span>
+                          <span className="scrapbook-corner-peel" aria-hidden="true" />
+                        </>
+                      )}
                     </div>
                   </div>
                 );

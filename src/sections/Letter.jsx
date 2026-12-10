@@ -95,7 +95,7 @@ export function Letter() {
     setCharCount(0);
     openTimerRef.current = window.setTimeout(() => {
       setStage('open');
-    }, 460);
+    }, 740);
   };
 
   const handleSkip = () => {
@@ -147,8 +147,18 @@ export function Letter() {
                 aria-label={content.letter.openLabel}
               >
                 <span className="envelope-flap" aria-hidden="true" />
+                <span className="envelope-letter-peek" aria-hidden="true">
+                  <span className="envelope-peek-line" />
+                  <span className="envelope-peek-line envelope-peek-line--short" />
+                </span>
                 <span className="envelope-pocket" aria-hidden="true" />
                 <span className="envelope-bottom-fold" aria-hidden="true" />
+                <span className="envelope-stamp" aria-hidden="true">
+                  {content.letter.envelopeStamp}
+                </span>
+                <span className="envelope-to-label" aria-hidden="true">
+                  {content.letter.envelopeTo}
+                </span>
                 <span className="wax-seal" aria-hidden="true">
                   ♥
                 </span>
@@ -157,6 +167,25 @@ export function Letter() {
             </div>
           ) : (
             <article className="letter-paper-card" aria-label={content.letter.title}>
+              <svg
+                className="letter-corner-flourish"
+                width="68"
+                height="68"
+                viewBox="0 0 68 68"
+                fill="none"
+                aria-hidden="true"
+              >
+                <path
+                  d="M52 10 C42 12 36 20 34 30 C44 28 52 22 52 10 Z"
+                  fill="rgba(232, 93, 117, 0.14)"
+                />
+                <path
+                  d="M58 26 C49 27 42 33 40 42 C49 40 57 35 58 26 Z"
+                  fill="rgba(244, 162, 97, 0.18)"
+                />
+                <circle cx="30" cy="18" r="2.2" fill="rgba(232, 93, 117, 0.35)" />
+                <circle cx="48" cy="48" r="2" fill="rgba(244, 162, 97, 0.45)" />
+              </svg>
               <div className="letter-text-stack">
                 {/* Invisible ghost text reserves exact final height so layout never shifts while typing */}
                 <div className="letter-sheet-layer letter-sheet-ghost" aria-hidden="true">

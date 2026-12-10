@@ -10,7 +10,11 @@ export function Lantern({ lantern }) {
   };
 
   return (
-    <div className="wish-lantern" style={style} aria-hidden="true">
+    <div
+      className={`wish-lantern${lantern.depth === 'mid' ? ' wish-lantern--mid' : ''}`}
+      style={style}
+      aria-hidden="true"
+    >
       <div className="wish-lantern-inner">
         <p className="wish-lantern-text">{lantern.text}</p>
         <span className="wish-lantern-flame" />

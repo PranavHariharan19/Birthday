@@ -42,24 +42,27 @@ const STORY_SECTIONS = [
 
 export default function App() {
   const [hasEntered, setHasEntered] = useState(false);
+  const [showEntrance, setShowEntrance] = useState(true);
 
   useEffect(() => {
     document.title = content.siteMeta.pageTitle;
     initApiRetryListeners();
   }, []);
 
-  const handleEnterSite = () => {
+  const handleStartEnter = () => {
     startMusic();
     setHasEntered(true);
     window.scrollTo({ top: 0, behavior: 'auto' });
   };
 
+  const handleEntranceExited = () => {
+    setShowEntrance(false);
+  };
+
   return (
     <DesktopOnlyGate>
       <CursorSparkle />
-      {!hasEntered ? (
-        <Entrance onAccepted={preloadStorySections} onEnter={handleEnterSite} />
-      ) : (
+      {hasEntered && (
         <main className="story-main">
           <Suspense fallback={null}>
             {STORY_SECTIONS.map(({ id, Component }) => (
@@ -67,6 +70,13 @@ export default function App() {
             ))}
           </Suspense>
         </main>
+      )}
+      {showEntrance && (
+        <Entrance
+          onAccepted={preloadStorySections}
+          onEnter={handleStartEnter}
+          onExited={handleEntranceExited}
+        />
       )}
     </DesktopOnlyGate>
   );

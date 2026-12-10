@@ -249,14 +249,17 @@ export function Cake() {
   };
 
   const remainingCount = litCandles.filter(Boolean).length;
+  const litRatio = remainingCount / CANDLE_POSITIONS.length;
 
   return (
     <section
       ref={sectionRef}
       id="cake"
       className={`story-section cake-section${isPaused ? ' is-paused' : ''}`}
+      style={{ '--candle-glow': litRatio }}
       aria-labelledby="cake-title"
     >
+      <div className="cake-candlelight-aura" aria-hidden="true" />
       <div className={`cake-dim-overlay${isDimmed ? ' is-active' : ''}`} aria-hidden="true" />
       <canvas ref={confettiCanvasRef} className="cake-confetti-canvas" aria-hidden="true" />
 
@@ -306,27 +309,53 @@ export function Cake() {
           >
             <svg
               className="cake-svg"
-              viewBox="0 0 360 275"
+              viewBox="0 0 360 282"
               role="img"
               aria-hidden="true"
             >
+              <defs>
+                <radialGradient id="cakeFrostingGlow" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stopColor="#ffd166" stopOpacity="0.65" />
+                  <stop offset="65%" stopColor="#ffbe5c" stopOpacity="0.22" />
+                  <stop offset="100%" stopColor="#ffbe5c" stopOpacity="0" />
+                </radialGradient>
+              </defs>
+
+              {/* Soft stand shadow */}
+              <ellipse cx="180" cy="273" rx="112" ry="8" fill="rgba(43, 33, 41, 0.1)" />
+
               {/* Plate / Cake Stand */}
               <ellipse cx="180" cy="242" rx="146" ry="20" fill="#f3e3d8" stroke="#dfcabd" strokeWidth="2" />
               <ellipse cx="180" cy="236" rx="128" ry="14" fill="#fffaf5" />
               <path d="M155 256 L205 256 L216 270 L144 270 Z" fill="#ead6ca" />
+              <path d="M161 258 L175 258 L170 268 L151 268 Z" fill="rgba(255,255,255,0.45)" />
 
               {/* Bottom Cake Tier */}
               <rect x="64" y="158" width="232" height="78" rx="16" fill="#ffd6dc" stroke="#f0b6c0" strokeWidth="2" />
+              <rect x="74" y="216" width="212" height="12" rx="6" fill="rgba(232, 93, 117, 0.08)" />
               <path
                 d="M64 176 Q88 194 112 176 T160 176 T208 176 T256 176 T296 176 L296 158 Q296 146 280 146 L80 146 Q64 146 64 158 Z"
                 fill="#fff5f7"
               />
+              <path d="M84 154 Q180 149 276 154" stroke="#ffffff" strokeWidth="3" strokeLinecap="round" opacity="0.8" fill="none" />
 
               {/* Top Cake Tier */}
               <rect x="92" y="102" width="176" height="58" rx="14" fill="#ffbe98" stroke="#f3a47b" strokeWidth="2" />
+              <rect x="102" y="144" width="156" height="9" rx="4.5" fill="rgba(217, 108, 67, 0.1)" />
               <path
                 d="M92 118 Q114 134 136 118 T180 118 T224 118 T268 118 L268 102 Q268 92 254 92 L106 92 Q92 92 92 102 Z"
                 fill="#fffaf3"
+              />
+              <path d="M110 99 Q180 95 250 99" stroke="#ffffff" strokeWidth="2.5" strokeLinecap="round" opacity="0.85" fill="none" />
+
+              {/* Reactive candlelight glow pool on top frosting */}
+              <ellipse
+                cx="180"
+                cy="98"
+                rx="90"
+                ry="22"
+                fill="url(#cakeFrostingGlow)"
+                style={{ opacity: litRatio, transition: 'opacity 360ms ease' }}
               />
 
               {/* Sprinkles */}
@@ -393,22 +422,24 @@ export function Cake() {
                       </g>
                     )}
 
-                    {/* Smoke puffs when extinguished */}
+                    {/* Curling smoke wisps when extinguished */}
                     {!isLit && isSmoking && (
                       <g>
-                        <circle
+                        <path
                           className="cake-smoke-puff is-smoking"
-                          cx={candle.x}
-                          cy="40"
-                          r="5"
-                          fill="#c9bfc5"
+                          d={`M${candle.x} 43 C${candle.x - 6} 34 ${candle.x + 6} 26 ${candle.x - 2} 16`}
+                          fill="none"
+                          stroke="#b8aeb4"
+                          strokeWidth="3"
+                          strokeLinecap="round"
                         />
-                        <circle
+                        <path
                           className="cake-smoke-puff cake-smoke-puff--2 is-smoking"
-                          cx={candle.x + 4}
-                          cy="36"
-                          r="4"
-                          fill="#d8d0d5"
+                          d={`M${candle.x + 2} 41 C${candle.x + 8} 32 ${candle.x - 4} 24 ${candle.x + 4} 13`}
+                          fill="none"
+                          stroke="#cfc7cc"
+                          strokeWidth="2.2"
+                          strokeLinecap="round"
                         />
                       </g>
                     )}

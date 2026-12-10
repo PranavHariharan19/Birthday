@@ -114,6 +114,49 @@
   max-width: 280px;
 }
 
+.scrapbook-cover-corner-hint {
+  position: absolute;
+  right: 28px;
+  bottom: 24px;
+  padding: 0.28rem 0.72rem;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 248, 240, 0.16);
+  border: 1px solid rgba(255, 232, 194, 0.45);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #fff6e8;
+  pointer-events: none;
+}
+
+.scrapbook-corner-peel {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 34px;
+  height: 34px;
+  background: linear-gradient(135deg, #ffe7c7 0%, #f1c396 52%, rgba(0, 0, 0, 0.22) 53%, transparent 55%);
+  box-shadow: -3px -3px 8px rgba(43, 18, 28, 0.28);
+  border-top-left-radius: 6px;
+  pointer-events: none;
+  transform-origin: bottom right;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .scrapbook-corner-peel {
+    animation: scrapbook-peel-nudge 2.4s ease-in-out infinite;
+  }
+}
+
+@keyframes scrapbook-peel-nudge {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.16);
+  }
+}
+
 .scrapbook-spread-inner {
   position: relative;
   height: 100%;

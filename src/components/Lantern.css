@@ -4,7 +4,19 @@
   transform: translate3d(-50%, 0, 0);
   pointer-events: none;
   will-change: transform, opacity;
+  z-index: 3;
+}
+
+.wish-lantern--mid {
   z-index: 2;
+  filter: saturate(0.9);
+}
+
+.wish-lantern--mid .wish-lantern-inner {
+  box-shadow:
+    0 0 20px rgba(255, 190, 92, 0.32),
+    0 6px 24px rgba(247, 141, 85, 0.2),
+    inset 0 -14px 20px rgba(255, 246, 214, 0.45);
 }
 
 @media (prefers-reduced-motion: no-preference) {
